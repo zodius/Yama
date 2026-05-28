@@ -1,0 +1,11 @@
+# Yama analysis intermediate files (regenerated per environment)
+*.opcode
+*.serialization
+
+# Analysis output (large + binary serialization)
+Yama_src/result/*.ser
+Yama_src/result/*_errorReport.txt
+# Keep .md vulnerability reports as demo records
+
+# OS
+.DS_Store

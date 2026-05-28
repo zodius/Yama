@@ -76,7 +76,8 @@ if ($opcodeExtractFlag) {
         highlightEcho("[+] Start extracting Opcodes!\n");
         $startTime = microtime(true);
         #### Please replace the PHP here with your parallel supported PHP version for starting multi-threaded opcode extraction ####
-        @system('E:\env\wamp\bin\php\php7.4.0\php.exe .\parallel\getOpcodes.php -t=' . $targetProject);                         
+        $parallelPhp = getenv('YAMA_PARALLEL_PHP') ?: 'php';
+        @system($parallelPhp . ' ' . __DIR__ . '/parallel/getOpcodes.php -t=' . escapeshellarg($targetProject));
         $endTime = microtime(true);
         echo "[+] Opcodes extraction is complete!\n";
         highlightEcho("[+] The time spent on Opcodes extraction: " . round($endTime - $startTime, 3) . " seconds!\n");
